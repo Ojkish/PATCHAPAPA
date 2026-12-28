@@ -146,13 +146,10 @@ setupNumberControls('[data-target="projectorCount"], [data-target="channelCount"
         const input = document.getElementById(id);
         if (!input) return;
 
-        // Champ texte pour permettre le positionnement du curseur
-        input.type = 'text';
-        input.readOnly = false;
-
-        // Désactive le clavier natif
-        input.setAttribute('inputmode', 'none');
-
+// Champ texte avec clavier natif désactivé
+input.type = 'text';
+input.readOnly = true;
+input.setAttribute('inputmode', 'none');
         // Ouverture du clavier personnalisé
         const openKeyboard = () => {
           this.numericKeyboard.show(input);
