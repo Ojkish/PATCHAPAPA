@@ -118,7 +118,9 @@ setupNumberControls('[data-target="projectorCount"], [data-target="channelCount"
     // --- SCROLL AUTOMATIQUE & SÉLECTION ---
     document.querySelectorAll('input, select').forEach(el => {
       el.addEventListener('focus', e => {
-        e.target.select();
+        if (!['projectorCount', 'channelCount', 'universe', 'address'].includes(e.target.id)) {
+  e.target.select();
+}
 
         const scrollPos = (e.target.id === 'projectorName') ? 'start' : 'center';
 
@@ -132,20 +134,23 @@ setupNumberControls('[data-target="projectorCount"], [data-target="channelCount"
     });
 
 
-    // --- OUVERTURE DU CLAVIER NUMÉRIQUE SUR ÉCRAN TACTILE ---
-const isTouchDevice =
-  ('ontouchstart' in window) ||
-  navigator.maxTouchPoints > 0 ||
-  window.matchMedia('(pointer: coarse)').matches ||
-  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  
+ // --- OUVERTURE DU CLAVIER NUMÉRIQUE SUR ÉCRAN TACTILE ---
+    const isTouchDevice =
+      ('ontouchstart' in window) ||
+      navigator.maxTouchPoints > 0 ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
     if (isTouchDevice) {
       ['projectorCount', 'channelCount', 'universe', 'address'].forEach(id => {
         const input = document.getElementById(id);
         if (!input) return;
 
+        // Champ texte pour permettre le positionnement du curseur
+        input.type = 'text';
+        input.readOnly = false;
+
         // Désactive le clavier natif
-        input.readOnly = true;
         input.setAttribute('inputmode', 'none');
 
         // Ouverture du clavier personnalisé
@@ -154,11 +159,9 @@ const isTouchDevice =
         };
 
         input.addEventListener('focus', openKeyboard);
-        input.addEventListener('touchstart', openKeyboard, { passive: true });
         input.addEventListener('click', openKeyboard);
       });
     }
-
 
 
     this.pName.addEventListener('focus', () => this.onProjectorInput());
