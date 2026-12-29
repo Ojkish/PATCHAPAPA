@@ -222,8 +222,7 @@ input[type="number"] {
 #results-table td:nth-child(3),
 #results-table th:nth-child(3) {
   font-weight: bold;
-  color: #4438e9;
-}
+  color: var(--primary-color);}
 
 .results-scroll {
   display: block;
@@ -274,7 +273,7 @@ input[type="number"] {
   left: 10%;
   right: 10%;
   text-align: center;
-  background: #946fa1;
+  background: var(--primary-dark);
   color:white;
   padding: 12px 20px;
   border-radius: 4px;
@@ -594,36 +593,29 @@ input[data-active]::selection {
 
 /* Valeur "sélectionnée" : la prochaine touche la remplace */
 input[data-replace] {
-  background: #686cc1 !important;
+  background: var(--primary-color) !important;
   color: #fff !important;
 }
 
-/* Chiffres : bleu très clair */
+/* Chiffres : blancs */
 .numeric-keyboard-grid button[data-key] {
-  background: #eef0ff !important;
+  background: #fff !important;
   color: #23276b !important;
-  border-color: #9ea2e6;
   text-shadow: none;
 }
 
-/* + et − : bleu  */
+/* Commandes : bleu pâle */
 .numeric-keyboard-grid button[data-action] {
-  background: #7e608a !important;
-  color: #fff !important;
-  border-color: #272d97;
+  background: var(--primary-light) !important;
+  color: var(--primary-dark) !important;
   text-shadow: none;
 }
 
-/* Effacer : orange */
-.numeric-keyboard-grid button[data-action="delete"] {
-  background: #b08c64 !important;
-  border-color: #a85a04;
-}
-
-/* Entrée : vert */
+/* Entrée : action principale */
 .numeric-keyboard-grid button.enter-key {
-  background: #81af84 !important;
-  border-color: #1f5a23;
+  background: var(--primary-color) !important;
+  color: #fff !important;
+  border-color: var(--primary-dark);
 }
 
 /* Retour visuel à l'appui */
@@ -635,4 +627,9 @@ input[data-replace] {
 /* Nécessaire sur iPhone pour détecter un toucher dans le vide */
 body.numeric-keyboard-open {
   cursor: pointer;
+}
+
+/* Reset efface tout : rouge */
+#resetButton {
+  background: var(--danger-color);
 }
