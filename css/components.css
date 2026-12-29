@@ -608,7 +608,7 @@ input[data-replace] {
 
 /* + et − : bleu soutenu */
 .numeric-keyboard-grid button[data-action] {
-  background: #4d53ce !important;
+  background: #6b70cc !important;
   color: #fff !important;
   border-color: #353aa0;
   text-shadow: none;
@@ -616,13 +616,13 @@ input[data-replace] {
 
 /* Effacer : orange */
 .numeric-keyboard-grid button[data-action="delete"] {
-  background: #d97706 !important;
+  background: #b98a54 !important;
   border-color: #a85a04;
 }
 
 /* Entrée : vert */
 .numeric-keyboard-grid button.enter-key {
-  background: #2e7d32 !important;
+  background: #407843 !important;
   border-color: #1f5a23;
 }
 
