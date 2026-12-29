@@ -583,7 +583,7 @@ body.numeric-keyboard-open {
 /* Champ actif : contour coloré et halo */
 input[data-active] {
   border: 3px solid var(--primary-color) !important;
-  box-shadow: 0 0 0 4px rgba(101, 106, 208, 0.35) !important;
+  box-shadow: 0 0 0 4px rgba(117, 122, 215, 0.35) !important;
   outline: none !important;
 }
 
@@ -594,7 +594,7 @@ input[data-active]::selection {
 
 /* Valeur "sélectionnée" : la prochaine touche la remplace */
 input[data-replace] {
-  background: #4d53ce !important;
+  background: #686cc1 !important;
   color: #fff !important;
 }
 
@@ -622,7 +622,7 @@ input[data-replace] {
 
 /* Entrée : vert */
 .numeric-keyboard-grid button.enter-key {
-  background: #48704a !important;
+  background: #81af84 !important;
   border-color: #1f5a23;
 }
 
