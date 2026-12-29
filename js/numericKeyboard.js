@@ -112,6 +112,7 @@ export class NumericKeyboard {
 
     // Met uniquement le contour du champ actif en évidence.
     input.setAttribute('data-active', '');
+    input.setAttribute('data-replace', '');
     // Conserve le focus et sélectionne la valeur existante.
     if (document.activeElement !== input) {
       input.focus();
@@ -298,7 +299,7 @@ export class NumericKeyboard {
 
   notifyInput(input) {
     if (!input) return;
-
+    input.removeAttribute('data-replace');
     input.dispatchEvent(
       new Event('input', { bubbles: true })
     );
