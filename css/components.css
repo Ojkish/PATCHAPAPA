@@ -591,3 +591,43 @@ input[data-active]::selection {
   background-color: #7c82ed;
   color: white;
 }
+
+/* Valeur "sélectionnée" : la prochaine touche la remplace */
+input[data-replace] {
+  background: #4d53ce !important;
+  color: #fff !important;
+}
+
+/* Chiffres : bleu très clair */
+.numeric-keyboard-grid button[data-key] {
+  background: #eef0ff !important;
+  color: #23276b !important;
+  border-color: #9ea2e6;
+  text-shadow: none;
+}
+
+/* + et − : bleu soutenu */
+.numeric-keyboard-grid button[data-action] {
+  background: #4d53ce !important;
+  color: #fff !important;
+  border-color: #353aa0;
+  text-shadow: none;
+}
+
+/* Effacer : orange */
+.numeric-keyboard-grid button[data-action="delete"] {
+  background: #d97706 !important;
+  border-color: #a85a04;
+}
+
+/* Entrée : vert */
+.numeric-keyboard-grid button.enter-key {
+  background: #2e7d32 !important;
+  border-color: #1f5a23;
+}
+
+/* Retour visuel à l'appui */
+.numeric-keyboard-grid button:active {
+  filter: brightness(0.8);
+  transform: scale(0.96);
+}
