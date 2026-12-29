@@ -502,13 +502,14 @@ input.universe-conflict {
 }
 
 
+
 .numeric-keyboard-grid button {
   min-width: 0;
   height: 52px;
   padding: 0;
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  background: #fff;
+  background: #fff !important;
   color: var(--text-color);
   font-family: var(--font-family);
   font-size: 1.4rem;
@@ -517,37 +518,52 @@ input.universe-conflict {
   touch-action: manipulation;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.1s, text-shadow 0.1s;
+  outline: none;
+  box-shadow: none;
 }
 
-.numeric-keyboard-grid button:active {
-  background: #fff;
+/* Le bleu reste autour du chiffre, jamais sur tout le fond */
+.numeric-keyboard-grid button:active,
+.numeric-keyboard-grid button:focus {
+  background: #fff !important;
   color: var(--primary-color);
-  text-shadow: 0 0 5px var(--primary-color);
   border-color: var(--primary-color);
+  text-shadow: 0 0 5px var(--primary-color);
+  outline: none;
+  box-shadow: none;
 }
 
 .numeric-keyboard-grid button[data-action="increment"],
 .numeric-keyboard-grid button[data-action="decrement"] {
-  background: #fff;
+  background: #fff !important;
   color: var(--primary-color);
   font-size: 1.7rem;
 }
 
 .numeric-keyboard-grid button.enter-key {
   grid-column: span 2;
-  background: var(--tertiary-color);
+  background: var(--tertiary-color) !important;
   color: white;
   font-size: 1.1rem;
 }
 
+
+/* Espace réservé lorsque le clavier est affiché */
+body.numeric-keyboard-open {
+  padding-bottom: 300px !important;
+}
+
+.numeric-keyboard {
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
 /* Champ numérique actif */
-input.numeric-input-active {
-  background-color: #e8eaff !important;
+.numeric-input-active {
+  background-color: #fff !important;
   border: 2px solid var(--primary-color) !important;
-  color: #252a80 !important;
-  caret-color: var(--primary-color);
-  outline: none;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* Couleur de la valeur sélectionnée */
