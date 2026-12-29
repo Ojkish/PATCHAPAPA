@@ -46,31 +46,35 @@ export class NumericKeyboard {
     `;
 
     document.body.appendChild(this.keyboard);
-    // Conserve le focus et la sélection du champ pendant l'utilisation du clavier
-this.keyboard.addEventListener('pointerdown', e => {
-  if (e.target.closest('button')) {
-    e.preventDefault();
-  }
-});
 
-    // Gestion des touches numériques et des actions simples
+    // Conserve le focus du champ pendant l'utilisation du clavier.
+    this.keyboard.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) {
+        e.preventDefault();
+      }
+    });
+
+    // Gestion des touches numériques et des actions simples.
     this.keyboard.addEventListener('click', e => {
       const button = e.target.closest('button');
       if (!button || !this.activeInput) return;
 
       if (button.dataset.key !== undefined) {
         this.insertDigit(button.dataset.key);
+
       } else if (button.dataset.action === 'delete') {
         this.deleteDigit();
+
       } else if (button.dataset.action === 'enter') {
         this.hide();
       }
     });
 
-    // Gestion de + et − : pression immédiate puis répétition
+    // Gestion de + et − : pression immédiate puis répétition.
     this.keyboard.querySelectorAll(
       '[data-action="increment"], [data-action="decrement"]'
     ).forEach(button => {
+
       button.addEventListener('pointerdown', e => {
         e.preventDefault();
         this.startRepeat(button);
@@ -79,114 +83,120 @@ this.keyboard.addEventListener('pointerdown', e => {
       button.addEventListener('contextmenu', e => e.preventDefault());
     });
 
-    // Arrêt de la répétition lorsque le doigt ou la souris est relâché
+    // Arrêt de la répétition lorsque le doigt ou la souris est relâché.
     window.addEventListener('pointerup', () => this.stopRepeat());
     window.addEventListener('pointercancel', () => this.stopRepeat());
     window.addEventListener('blur', () => this.stopRepeat());
   }
 
-show(input) {
-  this.stopRepeat();
-  this.activeInput = input;
-  this.replaceOnNextDigit = true;
+  show(input) {
+    if (!input || !this.keyboard) return;
 
-  // Affiche le clavier
-  this.keyboard.classList.remove('hidden');
+    this.stopRepeat();
 
-  // Met en évidence le champ actif
-  input.classList.add('numeric-input-active');
+    // Si un autre champ était actif, on le désélectionne proprement.
+    if (this.activeInput && this.activeInput !== input) {
+      this.activeInput.classList.remove('numeric-input-active');
+      this.validateValue(this.activeInput);
 
-  // Sélectionne toute la valeur
-  input.focus();
-  input.select();
-
-  // Remonte le champ pour qu'il reste visible au-dessus du clavier
-  setTimeout(() => {
-    input.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-      inline: 'nearest'
-    });
-  }, 200);
-}
-
-hide() {
-  this.stopRepeat();
-
-  if (this.activeInput) {
-    this.validateValue(this.activeInput);
-
-    this.activeInput.classList.remove('numeric-input-active');
-
-    this.activeInput.dispatchEvent(
-      new Event('change', { bubbles: true })
-    );
-  }
-
-  this.keyboard.classList.add('hidden');
-  this.activeInput = null;
-}
-
-
-insertDigit(digit) {
-  const input = this.activeInput;
-  if (!input) return;
-
-  if (this.replaceOnNextDigit) {
-    input.value = digit;
-    input.setSelectionRange(1, 1);
-    this.replaceOnNextDigit = false;
-  } else {
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
-
-    input.value =
-      input.value.slice(0, start) +
-      digit +
-      input.value.slice(end);
-
-    input.setSelectionRange(start + 1, start + 1);
-  }
-
-  this.notifyInput(input);
-}
-
-
-deleteDigit() {
-  const input = this.activeInput;
-  if (!input) return;
-
-  if (this.replaceOnNextDigit) {
-    input.value = '';
-    input.setSelectionRange(0, 0);
-    this.replaceOnNextDigit = false;
-  } else {
-    let start = input.selectionStart;
-    let end = input.selectionEnd;
-
-    // Si rien n'est sélectionné, efface le chiffre précédent
-    if (start === end && start > 0) {
-      start--;
+      this.activeInput.dispatchEvent(
+        new Event('change', { bubbles: true })
+      );
     }
 
-    input.value =
-      input.value.slice(0, start) +
-      input.value.slice(end);
+    this.activeInput = input;
+    this.replaceOnNextDigit = true;
 
-    input.setSelectionRange(start, start);
+    // Affiche le clavier et réserve de la place en bas de l'écran.
+    this.keyboard.classList.remove('hidden');
+    document.body.classList.add('numeric-keyboard-open');
+
+    // Met uniquement le contour du champ actif en évidence.
+    input.classList.add('numeric-input-active');
+
+    // Conserve le focus et sélectionne la valeur existante.
+    if (document.activeElement !== input) {
+      input.focus();
+    }
+
+    input.select();
+
+    // Remonte le champ pour qu'il reste visible au-dessus du clavier.
+    setTimeout(() => {
+      if (this.activeInput === input) {
+        input.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+          inline: 'nearest'
+        });
+      }
+    }, 250);
   }
 
-  this.notifyInput(input);
-}
+  hide() {
+    this.stopRepeat();
 
+    if (this.activeInput) {
+      this.validateValue(this.activeInput);
+
+      this.activeInput.classList.remove('numeric-input-active');
+
+      this.activeInput.dispatchEvent(
+        new Event('change', { bubbles: true })
+      );
+    }
+
+    this.keyboard.classList.add('hidden');
+    document.body.classList.remove('numeric-keyboard-open');
+
+    this.activeInput = null;
+    this.replaceOnNextDigit = false;
+  }
+
+  insertDigit(digit) {
+    const input = this.activeInput;
+    if (!input) return;
+
+    // Première touche : remplace la valeur sélectionnée.
+    if (this.replaceOnNextDigit) {
+      input.value = digit;
+      this.replaceOnNextDigit = false;
+
+    } else {
+      input.value += digit;
+    }
+
+    this.notifyInput(input);
+  }
+
+  deleteDigit() {
+    const input = this.activeInput;
+    if (!input) return;
+
+    // Première touche d'effacement : vide entièrement le champ.
+    if (this.replaceOnNextDigit) {
+      input.value = '';
+      this.replaceOnNextDigit = false;
+
+    } else {
+      // Supprime le dernier chiffre.
+      input.value = input.value.slice(0, -1);
+    }
+
+    this.notifyInput(input);
+  }
 
   startRepeat(button) {
     this.stopRepeat();
 
     this.activeButton = button;
+
+    // Première modification immédiate.
     this.adjustValue(button.dataset.action);
 
+    // Répétition après un délai initial.
     this.initialTimer = setTimeout(() => {
+
       const repeat = () => {
         if (!this.activeButton) return;
 
@@ -197,6 +207,7 @@ deleteDigit() {
       };
 
       repeat();
+
     }, 450);
   }
 
@@ -219,7 +230,7 @@ deleteDigit() {
     const current = parseInt(input.value, 10) || 1;
     const increment = action === 'increment';
 
-    // Adresse DMX : recherche d'une adresse libre
+    // Adresse DMX : recherche d'une adresse libre.
     if (input.id === 'address') {
       const method = increment
         ? 'findNextValidAddress'
@@ -237,7 +248,7 @@ deleteDigit() {
       return;
     }
 
-    // Univers : recherche d'un univers disposant de place
+    // Univers : recherche d'un univers disposant de place.
     if (input.id === 'universe') {
       const method = increment
         ? 'findNextValidUniverse'
@@ -255,7 +266,7 @@ deleteDigit() {
       return;
     }
 
-    // Nombre de projecteurs et nombre de canaux
+    // Nombre de projecteurs et nombre de canaux.
     const min = parseInt(input.getAttribute('min'), 10) || 1;
     const max = parseInt(input.getAttribute('max'), 10) || 512;
 
@@ -267,6 +278,8 @@ deleteDigit() {
   }
 
   validateValue(input) {
+    if (!input) return;
+
     const min = parseInt(input.getAttribute('min'), 10) || 1;
     const max = parseInt(input.getAttribute('max'), 10) || 512;
 
@@ -275,6 +288,7 @@ deleteDigit() {
     if (isNaN(value)) value = min;
 
     input.value = Math.max(min, Math.min(max, value));
+
     this.notifyInput(input);
   }
 
@@ -288,4 +302,3 @@ deleteDigit() {
     this.patcher.updateAddressHint();
   }
 }
-
