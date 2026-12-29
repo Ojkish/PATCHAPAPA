@@ -23,6 +23,8 @@ export class DMXPatcher {
   init() {
 
     const setActiveNav = (activeId) => {
+      this.numericKeyboard.hide();
+      
       ['show-patch', 'show-results', 'show-projects'].forEach(id => {
         document.getElementById(id).classList.toggle('active', id === activeId);
       });
@@ -118,6 +120,8 @@ setupNumberControls('[data-target="projectorCount"], [data-target="channelCount"
     // --- SCROLL AUTOMATIQUE & SÉLECTION ---
     document.querySelectorAll('input, select').forEach(el => {
       el.addEventListener('focus', e => {
+        if (e.target.readOnly) return;
+        
         if (!['projectorCount', 'channelCount', 'universe', 'address'].includes(e.target.id)) {
   e.target.select();
 }
