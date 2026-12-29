@@ -96,9 +96,8 @@ export class NumericKeyboard {
 
     // Si un autre champ était actif, on le désélectionne proprement.
     if (this.activeInput && this.activeInput !== input) {
-      this.activeInput.classList.remove('numeric-input-active');
+      this.activeInput.removeAttribute('data-active');
       this.validateValue(this.activeInput);
-
       this.activeInput.dispatchEvent(
         new Event('change', { bubbles: true })
       );
@@ -112,8 +111,7 @@ export class NumericKeyboard {
     document.body.classList.add('numeric-keyboard-open');
 
     // Met uniquement le contour du champ actif en évidence.
-    input.classList.add('numeric-input-active');
-
+    input.setAttribute('data-active', '');
     // Conserve le focus et sélectionne la valeur existante.
     if (document.activeElement !== input) {
       input.focus();
@@ -121,16 +119,22 @@ export class NumericKeyboard {
 
     input.select();
 
-    // Remonte le champ pour qu'il reste visible au-dessus du clavier.
-    setTimeout(() => {
-      if (this.activeInput === input) {
-        input.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-          inline: 'nearest'
-        });
+    // Réserve la hauteur réelle du clavier, puis défile seulement si nécessaire.
+    const kbHeight = this.keyboard.offsetHeight;
+    document.body.style.setProperty('--kb-h', kbHeight + 'px');
+
+    requestAnimationFrame(() => {
+      if (this.activeInput !== input) return;
+      const rect = (input.closest('.form-group') || input).getBoundingClientRect();
+      const limit = this.keyboard.getBoundingClientRect().top - 8;
+
+      if (rect.bottom > limit) {
+        window.scrollBy({ top: rect.bottom - limit, behavior: 'smooth' });
+      } else if (rect.top < 8) {
+        window.scrollBy({ top: rect.top - 8, behavior: 'smooth' });
       }
-    }, 250);
+    });
+  
   }
 
   hide() {
@@ -139,8 +143,8 @@ export class NumericKeyboard {
     if (this.activeInput) {
       this.validateValue(this.activeInput);
 
-      this.activeInput.classList.remove('numeric-input-active');
-
+      this.activeInput.removeAttribute('data-active');
+      
       this.activeInput.dispatchEvent(
         new Event('change', { bubbles: true })
       );
