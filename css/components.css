@@ -583,7 +583,7 @@ body.numeric-keyboard-open {
 /* Champ actif : contour coloré et halo */
 input[data-active] {
   border: 3px solid var(--primary-color) !important;
-  box-shadow: 0 0 0 4px rgba(77, 83, 206, 0.35) !important;
+  box-shadow: 0 0 0 4px rgba(101, 106, 208, 0.35) !important;
   outline: none !important;
 }
 
@@ -606,23 +606,23 @@ input[data-replace] {
   text-shadow: none;
 }
 
-/* + et − : bleu soutenu */
+/* + et − : bleu  */
 .numeric-keyboard-grid button[data-action] {
-  background: #6b70cc !important;
+  background: #7e608a !important;
   color: #fff !important;
-  border-color: #353aa0;
+  border-color: #272d97;
   text-shadow: none;
 }
 
 /* Effacer : orange */
 .numeric-keyboard-grid button[data-action="delete"] {
-  background: #b98a54 !important;
+  background: #b08c64 !important;
   border-color: #a85a04;
 }
 
 /* Entrée : vert */
 .numeric-keyboard-grid button.enter-key {
-  background: #407843 !important;
+  background: #48704a !important;
   border-color: #1f5a23;
 }
 
@@ -630,4 +630,9 @@ input[data-replace] {
 .numeric-keyboard-grid button:active {
   filter: brightness(0.8);
   transform: scale(0.96);
+}
+
+/* Nécessaire sur iPhone pour détecter un toucher dans le vide */
+body.numeric-keyboard-open {
+  cursor: pointer;
 }
