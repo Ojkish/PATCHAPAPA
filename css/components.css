@@ -548,26 +548,46 @@ input.universe-conflict {
 }
 
 
-/* Espace réservé lorsque le clavier est affiché */
+/* Espace réservé : hauteur réelle du clavier */
 body.numeric-keyboard-open {
-  padding-bottom: 300px !important;
+  padding-bottom: calc(var(--kb-h, 300px) + 20px) !important;
 }
 
+/* Position et taille du clavier */
 .numeric-keyboard {
-  max-height: 45vh;
-  overflow-y: auto;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  transform: none;
+  touch-action: manipulation;
 }
 
-/* Champ numérique actif */
-.numeric-input-active {
-  background-color: #fff !important;
-  border: 2px solid var(--primary-color) !important;
+.numeric-keyboard-grid button {
+  height: clamp(38px, 7vh, 52px);
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .numeric-keyboard { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .numeric-keyboard-grid { gap: 4px; }
+  .numeric-keyboard-grid button { height: 34px; }
+}
+
+/* Chiffres centrés, même quand le champ passe en type="text" */
+.number-input-container input {
+  text-align: center;
+  min-width: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Champ actif : contour coloré et halo */
+input[data-active] {
+  border: 3px solid var(--primary-color) !important;
+  box-shadow: 0 0 0 4px rgba(77, 83, 206, 0.35) !important;
   outline: none !important;
-  box-shadow: none !important;
 }
 
-/* Couleur de la valeur sélectionnée */
-input.numeric-input-active::selection {
+input[data-active]::selection {
   background-color: #7c82ed;
   color: white;
 }
