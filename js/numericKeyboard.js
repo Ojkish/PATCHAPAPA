@@ -47,6 +47,14 @@ export class NumericKeyboard {
 
     document.body.appendChild(this.keyboard);
 
+    // Ferme le clavier quand on touche ailleurs (un défilement ne déclenche pas de clic).
+    document.addEventListener('click', e => {
+      if (!this.activeInput) return;
+      if (this.keyboard.contains(e.target)) return;
+      if (e.target.matches('input[readonly]')) return;
+      this.hide();
+    }, true);
+    
     // Conserve le focus du champ pendant l'utilisation du clavier.
     this.keyboard.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) {
