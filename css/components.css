@@ -432,11 +432,6 @@ input[type="number"] {
   transition: background 0.2s, border-color 0.2s;
 }
 
-input.address-free {
-  background: #eef0ff;
-  border: 2px solid #4d53ce;
-  color: #2a2e8a;
-}
 
 input.address-conflict {
   background: #ffe0e0;
