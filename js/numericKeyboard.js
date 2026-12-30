@@ -54,7 +54,7 @@ export class NumericKeyboard {
       if (e.target.matches('input[readonly]')) return;
       this.hide();
     }, true);
-    
+
     // Conserve le focus du champ pendant l'utilisation du clavier.
     this.keyboard.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) {
@@ -111,6 +111,7 @@ export class NumericKeyboard {
       );
     }
 
+    if (this.activeInput !== input) input.dataset.initial = input.value;
     this.activeInput = input;
     this.replaceOnNextDigit = true;
 
