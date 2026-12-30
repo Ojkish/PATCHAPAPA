@@ -84,9 +84,6 @@ export class DMXPatcher {
       document.getElementById('projects-section').classList.remove('hidden');
     });
     
-    document.getElementById('resultsButton')?.addEventListener('click', () => {
-      document.getElementById('show-results').click(); 
-    });
 
     setActiveNav('show-patch');
 
