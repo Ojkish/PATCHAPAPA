@@ -628,3 +628,27 @@ body.numeric-keyboard-open {
 #resetButton {
   background: var(--danger-color);
 }
+
+/* Voile de confirmation après un patch */
+.patch-flash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(77, 83, 206, 0.88);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10002;
+  animation: voile 1.1s ease-out forwards;
+}
+
+@keyframes voile {
+  0%       { opacity: 0; }
+  15%, 60% { opacity: 1; }
+  100%     { opacity: 0; }
+}
