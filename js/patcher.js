@@ -169,7 +169,11 @@ input.setAttribute('inputmode', 'none');
       setTimeout(() => document.getElementById('projector-suggestions')?.classList.add('hidden'), 300);
     });
 
-    this.univ.addEventListener('change', () => this.updateStartAddress());
+    this.univ.addEventListener('change', () => {
+      if (this.univ.value === this.univ.dataset.initial) return;
+      this.updateStartAddress();
+    });
+    
     this.form.addEventListener('submit', e => e.preventDefault());
 
     this.updateUndoButton();
@@ -470,7 +474,7 @@ findPrevValidUniverse(current) {
         currentA += cc;
       }
     }
-    
+
     const output = document.getElementById('output');
     const before = output.querySelectorAll('.result-item').length;
 
