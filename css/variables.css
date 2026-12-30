@@ -2,12 +2,12 @@
 
 :root {
   /* Couleurs principales */
-  --primary-color: #a393e4; 
-  --secondary-color: #8f77ba;
-  --tertiary-color: #a1a2a8;
+  --primary-color: #785fdc; 
+  --secondary-color: #6652b6;
+  --tertiary-color: #8d8e94;
   --primary-light: #e4e6fb;
   --primary-dark: #353aa0;
-  --danger-color: #d67777;
+  --danger-color: #d36868;
 
   /* Couleurs de fond et de texte */
   --background-color: #f4f4f4;
@@ -15,7 +15,7 @@
   --text-color: #333;
 
   /* Couleur de bordure */
-  --border-color: #9e6a6a;
+  --border-color: #e12a2a;
 
   /* Typographie */
   --font-family: system-ui, -apple-system, sans-serif;
