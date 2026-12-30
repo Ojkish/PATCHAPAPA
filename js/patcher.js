@@ -454,16 +454,14 @@ findPrevValidUniverse(current) {
     }
 
     if(conflictIdx >= 0){
-      let sU = currentU, sA = currentA;
-      while(!this.areChannelsAvailable(sU, sA, cc)){ 
-        sA++; 
-        if(sA > 512-cc+1){ sU++; sA=1; } 
-      }
-      currentU = sU; currentA = sA;
       for(let i=conflictIdx; i<pc; i++){
+        // Cherche une place libre pour CHAQUE projecteur restant
+        while(currentA + cc - 1 > 512 || !this.areChannelsAvailable(currentU, currentA, cc)){
+          currentA++;
+          if(currentA + cc - 1 > 512){ currentU++; currentA = 1; }
+        }
         this.projectorCounters[name]++;
-        let end = currentA + cc - 1;
-        if(end > 512){ currentU++; currentA = 1; end = currentA + cc - 1; }
+        const end = currentA + cc - 1;
         this.markChannelsAsOccupied(currentU, currentA, cc);
         html += `<div class="result-item"><span><strong>${name} ${this.projectorCounters[name]}</strong></span>`+
                 `<span class="address-start">${currentU}.${currentA}</span>`+
@@ -472,7 +470,7 @@ findPrevValidUniverse(current) {
         currentA += cc;
       }
     }
-
+    
     const output = document.getElementById('output');
     const before = output.querySelectorAll('.result-item').length;
 
@@ -487,7 +485,7 @@ findPrevValidUniverse(current) {
     flash.textContent = `✓ ${count} projecteur${count > 1 ? 's' : ''} patché${count > 1 ? 's' : ''}`;
     document.body.appendChild(flash);
     flash.addEventListener('animationend', () => flash.remove(), { once: true });
-        
+
 if(currentA > 512){ currentU++; currentA = 1; }
 this.univ.value = currentU;
 this.updateStartAddressAfterPatch();  }
