@@ -473,11 +473,21 @@ findPrevValidUniverse(current) {
       }
     }
 
+    const output = document.getElementById('output');
+    const before = output.querySelectorAll('.result-item').length;
+
     this.outputHTML = html;
-    document.getElementById('output').innerHTML = html;
+    output.innerHTML = html;
     this.persistData();
-    showToast('Patch réalisé !', 2000);
-    
+
+    const count = output.querySelectorAll('.result-item').length - before;
+    const flash = document.createElement('div');
+    flash.className = 'patch-flash';
+    flash.setAttribute('role', 'status');
+    flash.textContent = `✓ ${count} projecteur${count > 1 ? 's' : ''} patché${count > 1 ? 's' : ''}`;
+    document.body.appendChild(flash);
+    flash.addEventListener('animationend', () => flash.remove(), { once: true });
+        
 if(currentA > 512){ currentU++; currentA = 1; }
 this.univ.value = currentU;
 this.updateStartAddressAfterPatch();  }
